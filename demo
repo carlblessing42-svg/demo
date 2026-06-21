@@ -1,0 +1,62 @@
+import time
+from datetime import datetime
+
+LOG_FILE = "simulator_log.txt"
+
+def log(message):
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    entry = f"[{timestamp}] {message}"
+
+    print(entry)
+
+    with open(LOG_FILE, "a", encoding="utf-8") as file:
+        file.write(entry + "\n")
+
+
+def fake_scan():
+    log("SIMULATION STARTED: Educational malware simulator")
+    time.sleep(1)
+
+    log("Scanning system files... (fake)")
+    time.sleep(2)
+
+    log("Checking running processes... (fake)")
+    time.sleep(2)
+
+    log("Detecting suspicious activity... (fake)")
+    time.sleep(2)
+
+    log("No real threats found.")
+    time.sleep(1)
+
+
+def fake_actions():
+    actions = [
+        "Creating fake alert message...",
+        "Simulating network connection...",
+        "Simulating file check...",
+        "Recording test event..."
+    ]
+
+    for action in actions:
+        log(action)
+        time.sleep(1)
+
+
+def main():
+    print("""
+    ===============================
+       MALWARE SIMULATOR DEMO
+       EDUCATIONAL USE ONLY
+    ===============================
+    """)
+
+    fake_scan()
+    fake_actions()
+
+    log("SIMULATION COMPLETE")
+    print("\nFinished. Check simulator_log.txt for the activity log.")
+
+
+if __name__ == "__main__":
+    main()
